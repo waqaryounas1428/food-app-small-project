@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food House — Premium Fast Food</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<!-- dark mode class toggled on <html> -->
+<body>
+
+<!-- ================= PROMO BANNER ================= -->
+<div class="promo-bar" id="promoBar">
+    🎉 Use code <strong>FOOD10</strong> for 10% off your order!
+    <button class="promo-close" onclick="dismissPromo()">✕</button>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+    <div class="header-top">
+        <div class="logo-brand" onclick="showView('home')" style="cursor:pointer">
+            <h1>🍔 Food House</h1>
+            <p>Fresh &amp; Delicious Food</p>
+        </div>
+        <button class="hamburger" id="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <nav class="nav-bar" id="navBar">
+            <ul>
+                <li><a href="#" onclick="showView('home')">Home</a></li>
+                <li><a href="#" onclick="showView('home','menu')">Menu</a></li>
+                <li><a href="#" onclick="showView('home','deals')">Deals</a></li>
+                <li><a href="#" onclick="showView('home','about')">About</a></li>
+                <li><a href="#" onclick="showView('home','contact')">Contact</a></li>
+                <li><a href="#" class="cart-link" onclick="toggleCart()">🛒 Cart <span id="cartCount">0</span></a></li>
+                <li><a href="#" class="wish-link" onclick="toggleWishlist()">❤️ <span id="wishCount">0</span></a></li>
+                <li><button class="dark-toggle" id="darkToggle" onclick="toggleDark()" title="Toggle Dark Mode">🌙</button></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= TOAST ================= -->
+<div id="toast" class="toast"></div>
+
+<!-- ================= WISHLIST DRAWER ================= -->
+<div class="cart-drawer" id="wishDrawer">
+    <div class="cart-header">
+        <h3>❤️ Favourites</h3>
+        <button class="cart-close" onclick="toggleWishlist()">✕</button>
+    </div>
+    <div class="cart-items" id="wishItems">
+        <p class="cart-empty">No favourites yet.</p>
+    </div>
+</div>
+<div class="cart-overlay" id="wishOverlay" onclick="toggleWishlist()"></div>
+
+<!-- ================= ORDER HISTORY DRAWER ================= -->
+<div class="cart-drawer history-drawer" id="historyDrawer">
+    <div class="cart-header">
+        <h3>📋 Order History</h3>
+        <button class="cart-close" onclick="toggleHistory()">✕</button>
+    </div>
+    <div class="cart-items" id="historyItems">
+        <p class="cart-empty">No orders yet.</p>
+    </div>
+</div>
+<div class="cart-overlay" id="historyOverlay" onclick="toggleHistory()"></div>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3>🛒 Your Cart</h3>
+        <button class="cart-close" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <p class="cart-empty">Your cart is empty.</p>
+    </div>
+    <div class="cart-total" id="cartTotal" style="display:none">
+        <span>Total:</span>
+        <span id="totalAmount">Rs 0</span>
+    </div>
+    <button class="cart-checkout" id="cartCheckout" style="display:none" onclick="checkoutCart()">Checkout</button>
+</div>
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- =============================================================== -->
+<!--                        VIEW: HOME                               -->
+<!-- =============================================================== -->
+<div id="view-home">
+
+<!-- BANNER -->
+<section class="banner">
+    <div class="banner-overlay">
+        <div class="banner-content">
+            <div class="banner-text">
+                <div class="banner-eyebrow">No.1 Rated Fast Food in Karachi</div>
+                <h1>Taste the <span class="banner-accent">Difference</span></h1>
+                <p>Burgers &bull; Pizza &bull; Shawarma &bull; Desserts</p>
+                <div class="search-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search your favourite food...">
+                </div>
+                <div class="banner-btns">
+                    <a href="#" class="cta-btn" onclick="showView('home','menu')">Explore Menu</a>
+                    <a href="#" class="cta-btn cta-btn--ghost" onclick="showView('home','deals')">Today's Deals</a>
+                </div>
+            </div>
+            <div class="banner-img">
+                <img src="./banner/pexels-enginakyurt-2271106.jpg" alt="Delicious Fast Food">
+            </div>
+        </div>
+        <!-- STATS ROW -->
+        <div class="banner-stats">
+            <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Happy Customers</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-num">16</span><span class="stat-label">Menu Items</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-num">30 min</span><span class="stat-label">Avg Delivery</span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-num">4.9 ⭐</span><span class="stat-label">Customer Rating</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- MENU -->
+<main id="menu">
+
+    <!-- CATEGORY FILTER TABS -->
+    <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all"><span class="fbicon"></span>🍽️</span> All Items</button>
+        <button class="filter-btn" data-filter="burger"><span class="fbicon">🍔</span> Burgers</button>
+        <button class="filter-btn" data-filter="pizza"><span class="fbicon">🍕</span> Family Deal</button>
+        <button class="filter-btn" data-filter="sweet"><span class="fbicon">🍰</span> Desserts</button>
+        <button class="filter-btn" data-filter="shawarma"><span class="fbicon">🌯</span> Shawarma</button>
+        <div class="filter-sep"></div>
+        <button class="filter-btn history-btn" onclick="toggleHistory()"><span class="fbicon">📋</span> My Orders</button>
+    </div>
+
+    <!-- ===== BURGERS ===== -->
+    <section class="pro-section" id="burgers" data-section="burger">
+        <div class="pro-section-header">
+            <div class="pro-section-label">🍔 Burgers</div>
+            <h2>Crafted for <span class="accent">Burger Lovers</span></h2>
+            <p>Hand-pressed patties, fresh buns, loaded with flavour</p>
+        </div>
+        <div class="pro-grid">
+            <!-- FEATURED -->
+            <div class="pro-card pro-card--featured food-card" data-name="classic burger" data-category="burger">
+                <div class="card-img-wrap">
+                    <img src="./burger/A Juicy Double Cheeseburger With Lettuce And Tomato Flying Through The Air PNG Images _ PNG Free Download - Pikbest.jpg" alt="Classic Burger">
+                    <span class="badge-new">⭐ Most Popular</span>
+                    <button class="wish-btn" onclick="toggleWish('Classic Burger','./burger/A Juicy Double Cheeseburger With Lettuce And Tomato Flying Through The Air PNG Images _ PNG Free Download - Pikbest.jpg','450','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Beef</span><span class="tag">Grilled</span><span class="tag tag-hot">🔥 Chef's Pick</span></div>
+                    <h3>Classic Burger</h3>
+                    <p class="card-desc">Double beef patty, fresh lettuce, tomato & our secret sauce</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">540 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 450</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Classic Burger','./burger/A Juicy Double Cheeseburger With Lettuce And Tomato Flying Through The Air PNG Images _ PNG Free Download - Pikbest.jpg','450','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- REGULAR CARDS -->
+            <div class="pro-card food-card" data-name="cheese burger" data-category="burger">
+                <div class="card-img-wrap">
+                    <img src="./burger/Oversized hamburger overhead shot on a white background _ High-quality AI-generated PSD_.jpg" alt="Cheese Burger">
+                    <button class="wish-btn" onclick="toggleWish('Cheese Burger','./burger/Oversized hamburger overhead shot on a white background _ High-quality AI-generated PSD_.jpg','500','⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Cheese</span><span class="tag">Crispy</span></div>
+                    <h3>Cheese Burger</h3>
+                    <p class="card-desc">Triple cheese melt with caramelised onions</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐</span><span class="cal">620 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 500</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Cheese Burger','./burger/Oversized hamburger overhead shot on a white background _ High-quality AI-generated PSD_.jpg','500','⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="zinger burger" data-category="burger">
+                <div class="card-img-wrap">
+                    <img src="./burger/Spicy Chicken Zinger Burger.jpg" alt="Zinger Burger">
+                    <span class="badge-new badge-spicy">🌶 Spicy</span>
+                    <button class="wish-btn" onclick="toggleWish('Zinger Burger','./burger/Spicy Chicken Zinger Burger.jpg','550','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Chicken</span><span class="tag tag-spicy">Extra Hot</span></div>
+                    <h3>Zinger Burger</h3>
+                    <p class="card-desc">Crispy spiced chicken fillet with jalapeños</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">580 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 550</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Zinger Burger','./burger/Spicy Chicken Zinger Burger.jpg','550','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="bbq burger" data-category="burger">
+                <div class="card-img-wrap">
+                    <img src="./burger/🍔 Delicious Hamburger Meal.jpg" alt="BBQ Burger">
+                    <button class="wish-btn" onclick="toggleWish('BBQ Burger','./burger/🍔 Delicious Hamburger Meal.jpg','600','⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">BBQ</span><span class="tag">Smoky</span></div>
+                    <h3>BBQ Burger</h3>
+                    <p class="card-desc">Smoky BBQ sauce, bacon strips & cheddar</p>
+                    <div class="card-meta"><span>⭐⭐⭐</span><span class="cal">710 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 600</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('BBQ Burger','./burger/🍔 Delicious Hamburger Meal.jpg','600','⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAMILY DEAL ===== -->
+    <section class="pro-section pro-section--alt" id="deals" data-section="pizza">
+        <div class="pro-section-header">
+            <div class="pro-section-label">🍕 Family Deal</div>
+            <h2>Share the <span class="accent">Joy of Pizza</span></h2>
+            <p>Stone-baked bases, premium toppings, feeds the whole family</p>
+        </div>
+        <div class="pro-grid">
+            <div class="pro-card pro-card--featured food-card" data-name="chicken pizza" data-category="pizza">
+                <div class="card-img-wrap">
+                    <img src="./family/90.jpg" alt="Chicken Pizza">
+                    <span class="badge-new">⭐ Best Seller</span>
+                    <button class="wish-btn" onclick="toggleWish('Chicken Pizza','./family/90.jpg','1200','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Chicken</span><span class="tag">Family Size</span><span class="tag tag-hot">🔥 Top Pick</span></div>
+                    <h3>Chicken Pizza</h3>
+                    <p class="card-desc">Loaded with grilled chicken, bell peppers & mozzarella on a rich tomato base</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">Serves 4 · 980 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 1200</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Chicken Pizza','./family/90.jpg','1200','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="bbq pizza" data-category="pizza">
+                <div class="card-img-wrap">
+                    <img src="./family/Chicken Fried Chicken Recipe.jpg" alt="BBQ Pizza">
+                    <button class="wish-btn" onclick="toggleWish('BBQ Pizza','./family/Chicken Fried Chicken Recipe.jpg','1350','⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">BBQ</span><span class="tag">Smoky</span></div>
+                    <h3>BBQ Pizza</h3>
+                    <p class="card-desc">Smoky BBQ sauce, pulled chicken & caramelised onions</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐</span><span class="cal">Serves 4 · 1100 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 1350</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('BBQ Pizza','./family/Chicken Fried Chicken Recipe.jpg','1350','⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="fajita pizza" data-category="pizza">
+                <div class="card-img-wrap">
+                    <img src="./family/Delightful Fastfood Feast A Vibrant Spread Of Pizza Burgers And Fries, Delightful, Fastfood, Food PNG Transparent Image and Clipart for Free Download.jpg" alt="Fajita Pizza">
+                    <span class="badge-new badge-spicy">🌶 Spicy</span>
+                    <button class="wish-btn" onclick="toggleWish('Fajita Pizza','./family/Delightful Fastfood Feast A Vibrant Spread Of Pizza Burgers And Fries, Delightful, Fastfood, Food PNG Transparent Image and Clipart for Free Download.jpg','1400','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Fajita</span><span class="tag tag-spicy">Hot</span></div>
+                    <h3>Fajita Pizza</h3>
+                    <p class="card-desc">Spiced fajita strips, sour cream drizzle & jalapeños</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">Serves 4 · 1050 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 1400</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Fajita Pizza','./family/Delightful Fastfood Feast A Vibrant Spread Of Pizza Burgers And Fries, Delightful, Fastfood, Food PNG Transparent Image and Clipart for Free Download.jpg','1400','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="veg pizza" data-category="pizza">
+                <div class="card-img-wrap">
+                    <img src="./family/download (5).jpg" alt="Veg Pizza">
+                    <button class="wish-btn" onclick="toggleWish('Veg Pizza','./family/download (5).jpg','1000','⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Veg</span><span class="tag tag-green">🌿 Healthy</span></div>
+                    <h3>Veg Supreme</h3>
+                    <p class="card-desc">Garden-fresh veggies, olives & herb-infused tomato sauce</p>
+                    <div class="card-meta"><span>⭐⭐⭐</span><span class="cal">Serves 4 · 760 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 1000</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Veg Pizza','./family/download (5).jpg','1000','⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SWEETS & DESSERTS ===== -->
+    <section class="pro-section" data-section="sweet">
+        <div class="pro-section-header">
+            <div class="pro-section-label">🍰 Sweets &amp; Desserts</div>
+            <h2>End on a <span class="accent">Sweet Note</span></h2>
+            <p>Handcrafted desserts baked fresh every day</p>
+        </div>
+        <div class="pro-grid">
+            <div class="pro-card pro-card--featured food-card" data-name="birthday cake" data-category="sweet">
+                <div class="card-img-wrap">
+                    <img src="./ice cream/Download free png of PNG Birthday cake dessert cream food_ about cupcake background, plate cakes, white background, background, and png 15717868.jpg" alt="Birthday Cake">
+                    <span class="badge-new">⭐ Special</span>
+                    <button class="wish-btn" onclick="toggleWish('Birthday Cake','./ice cream/Download free png of PNG Birthday cake dessert cream food_ about cupcake background, plate cakes, white background, background, and png 15717868.jpg','350','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Cake</span><span class="tag">Celebration</span><span class="tag tag-hot">🎂 Chef's Special</span></div>
+                    <h3>Birthday Cake</h3>
+                    <p class="card-desc">Layered vanilla sponge with fresh cream frosting & sprinkles</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">420 kcal / slice</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 350</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Birthday Cake','./ice cream/Download free png of PNG Birthday cake dessert cream food_ about cupcake background, plate cakes, white background, background, and png 15717868.jpg','350','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="chocolate cupcake" data-category="sweet">
+                <div class="card-img-wrap">
+                    <img src="./ice cream/Download premium png of PNG Cute frosting cream cupcake dessert icing food_ by Aew about chocolate cupcake png, cupcake, muffin, cake 3d, and pink jewel 14058479.jpg" alt="Chocolate Cupcake">
+                    <button class="wish-btn" onclick="toggleWish('Chocolate Cupcake','./ice cream/Download premium png of PNG Cute frosting cream cupcake dessert icing food_ by Aew about chocolate cupcake png, cupcake, muffin, cake 3d, and pink jewel 14058479.jpg','300','⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Chocolate</span><span class="tag">Cupcake</span></div>
+                    <h3>Choco Cupcake</h3>
+                    <p class="card-desc">Rich dark chocolate ganache on a moist sponge base</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐</span><span class="cal">310 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 300</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Chocolate Cupcake','./ice cream/Download premium png of PNG Cute frosting cream cupcake dessert icing food_ by Aew about chocolate cupcake png, cupcake, muffin, cake 3d, and pink jewel 14058479.jpg','300','⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="strawberry cake" data-category="sweet">
+                <div class="card-img-wrap">
+                    <img src="./ice cream/Free PNG_ Birthday cake_ Chocolate, raspberry, & strawberry delight!.jpg" alt="Strawberry Cake">
+                    <button class="wish-btn" onclick="toggleWish('Strawberry Cake','./ice cream/Free PNG_ Birthday cake_ Chocolate, raspberry, & strawberry delight!.jpg','400','⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Strawberry</span><span class="tag tag-green">🍓 Fruity</span></div>
+                    <h3>Strawberry Delight</h3>
+                    <p class="card-desc">Fresh strawberry compote, whipped cream & raspberry drizzle</p>
+                    <div class="card-meta"><span>⭐⭐⭐</span><span class="cal">380 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 400</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Strawberry Cake','./ice cream/Free PNG_ Birthday cake_ Chocolate, raspberry, & strawberry delight!.jpg','400','⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="chocolate ganache" data-category="sweet">
+                <div class="card-img-wrap">
+                    <img src="./ice cream/11121.jpg" alt="Chocolate Ganache">
+                    <button class="wish-btn" onclick="toggleWish('Chocolate Ganache','./ice cream/11121.jpg','450','⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Ganache</span><span class="tag">Premium</span></div>
+                    <h3>Chocolate Ganache</h3>
+                    <p class="card-desc">Silky Belgian chocolate ganache with a crunchy biscuit base</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐</span><span class="cal">460 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 450</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Chocolate Ganache','./ice cream/11121.jpg','450','⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SHAWARMA & ROLLS ===== -->
+    <section class="pro-section pro-section--alt" data-section="shawarma">
+        <div class="pro-section-header">
+            <div class="pro-section-label">🌯 Rolls &amp; Shawarma</div>
+            <h2>Wrapped with <span class="accent">Love &amp; Spice</span></h2>
+            <p>Slow-marinated meats, fresh wraps, bold Middle-Eastern flavours</p>
+        </div>
+        <div class="pro-grid">
+            <div class="pro-card pro-card--featured food-card" data-name="doner kebab" data-category="shawarma">
+                <div class="card-img-wrap">
+                    <img src="./sowarma/Doner kebab Photos - Download Free High-Quality Pictures _ Freepik.jpg" alt="Doner Kebab">
+                    <span class="badge-new">⭐ Signature</span>
+                    <button class="wish-btn" onclick="toggleWish('Doner Kebab','./sowarma/Doner kebab Photos - Download Free High-Quality Pictures _ Freepik.jpg','400','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Beef</span><span class="tag">Grilled</span><span class="tag tag-hot">🔥 House Special</span></div>
+                    <h3>Doner Kebab</h3>
+                    <p class="card-desc">Slow-roasted beef slices, garlic sauce, pickles & fresh veggies in a warm wrap</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">490 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 400</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Doner Kebab','./sowarma/Doner kebab Photos - Download Free High-Quality Pictures _ Freepik.jpg','400','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="chicken shawarma" data-category="shawarma">
+                <div class="card-img-wrap">
+                    <img src="./sowarma/Chawarma - Images et vidéos libres de droits.jpg" alt="Chicken Shawarma">
+                    <span class="badge-new badge-spicy">🔥 Hot</span>
+                    <button class="wish-btn" onclick="toggleWish('Chicken Shawarma','./sowarma/Chawarma - Images et vidéos libres de droits.jpg','350','⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Chicken</span><span class="tag">Marinated</span></div>
+                    <h3>Chicken Shawarma</h3>
+                    <p class="card-desc">Tender marinated chicken, tahini sauce & crispy onions</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐</span><span class="cal">420 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 350</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Chicken Shawarma','./sowarma/Chawarma - Images et vidéos libres de droits.jpg','350','⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="beef roll" data-category="shawarma">
+                <div class="card-img-wrap">
+                    <img src="./sowarma/download (4).jpg" alt="Beef Roll">
+                    <button class="wish-btn" onclick="toggleWish('Beef Roll','./sowarma/download (4).jpg','380','⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Beef</span><span class="tag">Roll</span></div>
+                    <h3>Beef Roll</h3>
+                    <p class="card-desc">Seasoned beef strips, cheese sauce & crunchy slaw in a toasted roll</p>
+                    <div class="card-meta"><span>⭐⭐⭐</span><span class="cal">510 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 380</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Beef Roll','./sowarma/download (4).jpg','380','⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro-card food-card" data-name="spicy shawarma" data-category="shawarma">
+                <div class="card-img-wrap">
+                    <img src="./sowarma/Spicy Chicken Shawarma PNG __.jpg" alt="Spicy Shawarma">
+                    <span class="badge-new badge-spicy">🌶 Extra Spicy</span>
+                    <button class="wish-btn" onclick="toggleWish('Spicy Shawarma','./sowarma/Spicy Chicken Shawarma PNG __.jpg','420','⭐⭐⭐⭐⭐',this)">🤍</button>
+                </div>
+                <div class="card-body">
+                    <div class="card-tags"><span class="tag">Chicken</span><span class="tag tag-spicy">🌶 Fiery</span></div>
+                    <h3>Spicy Shawarma</h3>
+                    <p class="card-desc">Fire-grilled chicken with harissa paste & pickled chillies</p>
+                    <div class="card-meta"><span>⭐⭐⭐⭐⭐</span><span class="cal">455 kcal</span></div>
+                    <div class="card-footer">
+                        <span class="price">Rs 420</span>
+                        <div class="card-actions">
+                            <div class="qty-stepper"><button class="qty-btn" onclick="stepQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="stepQty(this,1)">+</button></div>
+                            <button class="buy-btn" onclick="showProduct('Spicy Shawarma','./sowarma/Spicy Chicken Shawarma PNG __.jpg','420','⭐⭐⭐⭐⭐')">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="about">
+    <div class="newsletter-box">
+        <img src="./banner/pexels-valeriya-1199960.jpg" alt="Food">
+        <div class="newsletter-content">
+            <span class="nl-badge">🍃 Newsletter 🍃</span>
+            <h2>Get Our Every Single Menu Notifications</h2>
+            <p>Subscribe and never miss a deal or new item!</p>
+            <div class="newsletter-form">
+                <input type="email" placeholder="Enter your email address">
+                <button>Subscribe</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact">
+
+    <!-- WAVE TOP -->
+    <div class="footer-wave">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#1a1a2e"/>
+        </svg>
+    </div>
+
+    <!-- TOP CTA STRIP -->
+    <div class="footer-cta-strip">
+        <div class="footer-cta-inner">
+            <div class="footer-cta-text">
+                <h3>Ready to Order? 🍔</h3>
+                <p>Fresh food delivered to your door in 30 minutes or less</p>
+            </div>
+            <div class="footer-cta-btns">
+                <a href="#" class="fcta-btn fcta-btn--primary" onclick="showView('home','menu')">Order Now</a>
+                <a href="#" class="fcta-btn fcta-btn--outline" onclick="toggleCart()">View Cart 🛒</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN FOOTER GRID -->
+    <div class="footer-main">
+        <div class="footer-container">
+
+            <!-- COL 1: BRAND -->
+            <div class="footer-col footer-col--brand">
+                <div class="footer-logo-wrap">
+                    <span class="footer-logo-icon">🍔</span>
+                    <div>
+                        <h2 class="footer-logo">Food House</h2>
+                        <span class="footer-tagline">Fresh · Fast · Flavourful</span>
+                    </div>
+                </div>
+                <p class="footer-about">Karachi's favourite fast food destination since 2020. We craft every meal with fresh ingredients, bold flavours and a whole lot of love.</p>
+                <div class="footer-rating-row">
+                    <span class="footer-stars">⭐⭐⭐⭐⭐</span>
+                    <span class="footer-rating-text">4.9 / 5 &nbsp;·&nbsp; 500+ reviews</span>
+                </div>
+                <!-- SOCIAL -->
+                <div class="footer-socials">
+                    <a href="#" class="fsocial fsocial--fb" title="Facebook">f</a>
+                    <a href="#" class="fsocial fsocial--ig" title="Instagram">📸</a>
+                    <a href="#" class="fsocial fsocial--tw" title="Twitter">𝕏</a>
+                    <a href="#" class="fsocial fsocial--yt" title="YouTube">▶</a>
+                    <a href="#" class="fsocial fsocial--wa" title="WhatsApp">💬</a>
+                </div>
+            </div>
+
+            <!-- COL 2: MENU -->
+            <div class="footer-col">
+                <h4 class="footer-col-title">Our Menu</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showView('home','burgers')"><span>🍔</span> Burgers</a></li>
+                    <li><a href="#" onclick="showView('home','deals')"><span>🍕</span> Family Deals</a></li>
+                    <li><a href="#" onclick="showView('home','menu')"><span>🌯</span> Shawarma &amp; Rolls</a></li>
+                    <li><a href="#" onclick="showView('home','menu')"><span>🍰</span> Sweets &amp; Desserts</a></li>
+                    <li><a href="#" onclick="showView('home','about')"><span>🎁</span> Special Offers</a></li>
+                </ul>
+            </div>
+
+            <!-- COL 3: QUICK LINKS -->
+            <div class="footer-col">
+                <h4 class="footer-col-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showView('home')"><span>🏠</span> Home</a></li>
+                    <li><a href="#" onclick="toggleHistory()"><span>📋</span> My Orders</a></li>
+                    <li><a href="#" onclick="toggleWishlist()"><span>❤️</span> Favourites</a></li>
+                    <li><a href="#" onclick="showView('home','about')"><span>📰</span> Newsletter</a></li>
+                    <li><a href="#" onclick="showView('home','contact')"><span>📞</span> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- COL 4: HOURS + CONTACT -->
+            <div class="footer-col">
+                <h4 class="footer-col-title">Opening Hours</h4>
+                <ul class="footer-hours">
+                    <li><span>Mon – Thu</span><span>11:00 AM – 11:00 PM</span></li>
+                    <li><span>Fri – Sat</span><span>11:00 AM – 1:00 AM</span></li>
+                    <li><span>Sunday</span><span>12:00 PM – 11:00 PM</span></li>
+                </ul>
+                <div class="footer-open-badge">🟢 Open Now</div>
+
+                <h4 class="footer-col-title" style="margin-top:24px">Contact</h4>
+                <ul class="footer-contact-list">
+                    <li><span class="fci">📍</span><span>Block 5, Clifton, Karachi</span></li>
+                    <li><span class="fci">📞</span><a href="tel:+923000000000">+92 300 0000000</a></li>
+                    <li><span class="fci">✉️</span><a href="mailto:info@foodhouse.com">info@foodhouse.com</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+            <span>© 2026 <strong>Food House</strong>. All Rights Reserved.</span>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+            <span class="footer-made">Made with ❤️ in Karachi</span>
+        </div>
+    </div>
+
+</footer>
+
+</div><!-- end view-home -->
+
+<!-- =============================================================== -->
+<!--                     VIEW: PRODUCT DETAIL                        -->
+<!-- =============================================================== -->
+<div id="view-product" class="view-hidden">
+    <div class="page-wrap">
+        <button class="back-btn" onclick="showView('home')">← Back to Menu</button>
+        <div class="product-layout">
+            <div class="product-left">
+                <img id="p-img" src="" alt="Product">
+            </div>
+            <div class="product-right">
+                <h2 id="p-name"></h2>
+                <p class="p-price" id="p-price"></p>
+                <p class="p-rating" id="p-rating"></p>
+                <p class="p-desc">Fresh, tasty and made just for you!</p>
+
+                <form class="order-form" id="orderForm">
+                    <div class="form-row">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="fullname">Full Name</label>
+                        <input type="text" id="fullname" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" rows="3" placeholder="Enter your full address" required></textarea>
+                    </div>
+                    <div class="form-row coupon-row">
+                        <label for="coupon">Coupon Code</label>
+                        <div class="coupon-wrap">
+                            <input type="text" id="coupon" placeholder="e.g. FOOD10" autocomplete="off">
+                            <button type="button" class="btn-apply" onclick="applyCoupon()">Apply</button>
+                        </div>
+                        <p class="coupon-msg" id="couponMsg"></p>
+                    </div>
+                    <div class="form-row">
+                        <div class="price-preview">
+                            <span>Total: <strong id="pricePreview">Rs 0</strong></span>
+                            <span class="discount-line" id="discountLine" style="display:none">After discount: <strong id="discountedPrice" class="s-total-val"></strong></span>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-order">Place Order</button>
+                        <button type="button" class="btn-cart" id="addToCartBtn">Add to Cart 🛒</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =============================================================== -->
+<!--                     VIEW: ORDER SUMMARY                         -->
+<!-- =============================================================== -->
+<div id="view-summary" class="view-hidden">
+    <div class="page-wrap">
+        <div class="summary-card">
+            <div class="summary-top">
+                <img id="s-img" src="" alt="Product">
+                <div class="summary-info">
+                    <h2>🧾 Order Summary</h2>
+                    <table class="summary-table">
+                        <tr><td>Product</td><td id="s-name"></td></tr>
+                        <tr><td>Price</td><td id="s-price"></td></tr>
+                        <tr><td>Rating</td><td id="s-rating"></td></tr>
+                        <tr><td>Quantity</td><td id="s-qty"></td></tr>
+                        <tr><td>Total</td><td id="s-total" class="s-total-val"></td></tr>
+                    </table>
+                </div>
+            </div>
+            <div class="summary-delivery">
+                <h3>Delivery Details</h3>
+                <table class="summary-table">
+                    <tr><td>Name</td><td id="s-fullname"></td></tr>
+                    <tr><td>Phone</td><td id="s-phone"></td></tr>
+                    <tr><td>Address</td><td id="s-address"></td></tr>
+                </table>
+            </div>
+            <div class="summary-buttons">
+                <button class="confirm-btn" id="confirmOrder">✅ Confirm Order</button>
+                <button class="back-btn-sm" onclick="showView('product')">← Edit Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= ORDER TRACKING VIEW ================= -->
+<div id="view-tracking" class="view-hidden">
+    <div class="page-wrap">
+        <div class="tracking-card">
+            <h2>🚀 Order Tracking</h2>
+            <p class="tracking-name" id="trackingName"></p>
+            <div class="tracking-steps">
+                <div class="track-step" id="step1">
+                    <div class="step-icon">✅</div>
+                    <div class="step-label">Order Placed</div>
+                </div>
+                <div class="track-line"></div>
+                <div class="track-step" id="step2">
+                    <div class="step-icon">👨‍🍳</div>
+                    <div class="step-label">Preparing</div>
+                </div>
+                <div class="track-line"></div>
+                <div class="track-step" id="step3">
+                    <div class="step-icon">🛵</div>
+                    <div class="step-label">On the Way</div>
+                </div>
+                <div class="track-line"></div>
+                <div class="track-step" id="step4">
+                    <div class="step-icon">🏠</div>
+                    <div class="step-label">Delivered</div>
+                </div>
+            </div>
+            <p class="tracking-status" id="trackingStatus">Your order is being prepared...</p>
+            <button class="back-btn" onclick="showView('home')" style="margin-top:30px">← Back to Menu</button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MOBILE NAV OVERLAY ================= -->
+<div class="mobile-nav-overlay" id="mobileNavOverlay" onclick="toggleMobileNav()"></div>
+
+<!-- ================= BACK TO TOP ================= -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script src="index.js"></script>
+</body>
+</html>
